@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Той Смайла и Камолы</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Одна светлая колонка под телефон: кремовая бумага, золотые линии, розовый акцент, рисунок в арке */
+:root{--bg:#fcf6ec;--card:#fffdf8;--ink:#4b392e;--muted:#8a7563;--gold:#b48a4a;--gold-soft:#e6d3ae;--rose:#a8405a;--blush:#f8e8e2;
+  --script:"Great Vibes","Cormorant Garamond",cursive;--text:"Cormorant Garamond","Times New Roman",Georgia,serif;--ui:"Montserrat","Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.5 var(--text);-webkit-text-size-adjust:100%}
+.wrap{max-width:460px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg)}
+h1,h2,p{margin:0;text-wrap:balance}
+h2{font:600 30px/1.12 var(--text)}
+.eyebrow{font:600 11px/1 var(--ui);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.orn{display:block;width:150px;height:26px;margin:0 auto;color:var(--gold)}
+.card{position:relative;background:var(--card);border:1px solid var(--gold-soft);border-radius:26px;padding:34px 24px 30px;text-align:center;box-shadow:0 14px 34px #7a5a3024}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid #b48a4a59;border-radius:19px;pointer-events:none}
+.btn{display:inline-block;font:600 13px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;background:linear-gradient(180deg,#c6a05b,#a47c3b);border:0;border-radius:999px;padding:16px 28px;cursor:pointer;box-shadow:0 8px 18px #a47c3b47}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font:500 11px/1.3 var(--ui);color:var(--muted)}
+.pick button{font:600 11px/1 var(--ui);color:var(--ink);background:#fff;border:1px solid var(--gold-soft);border-radius:999px;padding:8px 12px;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+body:not(.opened) main{display:none}
+body.opened .intro{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>.intro{display:none!important}body:not(.opened) main{display:block}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orn" viewBox="0 0 160 28">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M66 14H42c-10 0-14-8-8-11s11 4 6 7"/><path d="M30 14H6"/>
+      <path d="M94 14h24c10 0 14-8 8-11s-11 4-6 7"/><path d="M130 14h24"/>
+    </g>
+    <path d="M80 6l8 8-8 8-8-8z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+<!-- ───────── Конверт ───────── -->
+<style>
+.intro{position:relative;min-height:min(100vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:96px 24px 26px;text-align:center;
+  background:radial-gradient(120% 55% at 50% 0,#fbe3df 0,#fcf6ec 72%)}
+.sp{position:absolute;top:-8px;width:64%;max-width:300px;pointer-events:none}
+.sp.l{left:-9%}.sp.r{right:-9%;transform:scaleX(-1)}
+.intro h1,.names{font:400 62px/.98 var(--script);color:#5b402d}
+.intro h1 i,.names i{display:block;font:italic 500 30px/1 var(--text);color:var(--rose);margin:4px 0 8px}
+#open{background:none;border:0;padding:0;cursor:pointer;color:inherit;display:grid;gap:16px;justify-items:center;border-radius:20px}
+.env{width:min(76vw,290px);filter:drop-shadow(0 16px 22px #7a5a3040);animation:float 3.6s ease-in-out infinite}
+.flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.seal{transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s,opacity .45s;animation:pulse 2.2s ease-in-out infinite}
+.hint{font:600 12px/1.6 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.hint small{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:none}
+.intro.go .seal{transform:scale(1.7);opacity:0;animation:none}
+.intro.go .flap{transform:scaleY(-1)}
+.intro.go{transition:opacity .5s .65s;opacity:0}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+</style>
+<section class="intro" aria-label="Шақыру">
+  <img class="sp l" src="sprig.png" alt=""><img class="sp r" src="sprig.png" alt="">
+  <p class="eyebrow">Той шақыруы · Приглашение</p>
+  <h1><span class="n-groom">Смайл</span><i>&amp;</i><span class="n-bride">Камола</span></h1>
+  <button id="open" type="button" aria-label="Шақыруды ашу. Открыть приглашение">
+    <svg class="env" viewBox="0 0 300 210" aria-hidden="true">
+      <defs><linearGradient id="ev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3e3c6"/></linearGradient></defs>
+      <rect x="4" y="18" width="292" height="186" rx="14" fill="url(#ev)" stroke="#d9c08e" stroke-width="1.2"/>
+      <path d="M4 198 120 108M296 198 180 108" stroke="#d2b67e" stroke-width="1.4" fill="none"/>
+      <path class="flap" d="M6 24Q4 18 12 18H288Q296 18 294 24L162 122Q150 131 138 122Z" fill="#fbf0db" stroke="#d2b67e" stroke-width="1.4"/>
+      <g class="seal">
+        <circle cx="150" cy="122" r="31" fill="#a8405a"/><circle cx="150" cy="122" r="24.500" fill="none" stroke="#f0d79d" stroke-width="1.4"/>
+        <g fill="none" stroke="#f6e2b2" stroke-width="2.2" stroke-linecap="round"><path d="M150 134v-14c0-9-9-12-12-6s5 9 7 4"/><path d="M150 120c0-9 9-12 12-6s-5 9-7 4"/></g>
+      </g>
+    </svg>
+    <span class="hint">Ашу үшін басыңыз<small>Нажмите, чтобы открыть</small></span>
+  </button>
+  <div class="pick" role="group" aria-label="Черновик: выбор песни"><span>Черновик · песня:</span><button type="button" class="song" data-song="1" aria-pressed="true">1 · Жолдама</button><button type="button" class="song" data-song="2" aria-pressed="false">2 · Kuiim</button></div>
+</section>
+
+<main>
+
+<!-- ───────── Обложка ───────── -->
+<style>
+.cover{position:relative;text-align:center;padding:62px 20px 34px;background:radial-gradient(120% 40% at 50% 0,#fbe3df 0,#fcf6ec 70%)}
+.lang{position:absolute;top:14px;right:14px;z-index:3;display:flex;background:#fff;border:1px solid var(--gold-soft);border-radius:999px;padding:3px}
+.lang button{font:600 12px/1 var(--ui);color:var(--ink);background:none;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#fff}
+.cover .pick{position:absolute;top:16px;left:14px;right:112px;justify-content:flex-start}
+.arch{position:relative;border-radius:212px 212px 26px 26px;overflow:hidden;box-shadow:0 0 0 6px var(--bg),0 0 0 7.5px var(--gold),0 22px 40px #7a5a3038;animation:rise .9s backwards}
+.arch img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.petal{position:absolute;top:-12px;width:9px;height:12px;border-radius:80% 0 80% 0;background:#f6c6d1;opacity:.85;z-index:1;animation:fall 11s linear infinite}
+@keyframes fall{to{transform:translate(46px,600px) rotate(300deg);opacity:0}}
+.titles{margin-top:30px;display:grid;gap:10px;justify-items:center;animation:rise .9s .15s backwards}
+.names{font-size:70px}
+.when{font:600 13px/1.5 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+</style>
+<header class="cover">
+  <div class="pick" role="group" aria-label="Черновик: выбор песни"><span>Песня:</span><button type="button" class="song" data-song="1" aria-pressed="true">1</button><button type="button" class="song" data-song="2" aria-pressed="false">2</button></div>
+  <div class="lang" role="group" aria-label="Тіл / Язык">
+    <button type="button" data-l="kz" aria-pressed="true">Қаз</button><button type="button" data-l="ru" aria-pressed="false">Рус</button>
+  </div>
+  <div class="arch">
+    <span class="petal" style="left:14%;animation-delay:-2s"></span><span class="petal" style="left:34%;animation-delay:-7s;background:#fff"></span><span class="petal" style="left:55%;animation-delay:-4s"></span><span class="petal" style="left:72%;animation-delay:-9s;background:#fbe1e6"></span><span class="petal" style="left:88%;animation-delay:-.5s;background:#fff"></span>
+    <img src="cover.jpg" width="960" height="1200" alt="Сурет: ұлттық киімдегі күйеу жігіт пен қалыңдық қол ұстасып, қызғалдақты далада күн батуына қарап тұр">
+  </div>
+  <div class="titles">
+    <p class="eyebrow" data-ru="Свадебный той">Үйлену тойы</p>
+    <h1 class="names"><span class="n-groom">Смайл</span><i>&amp;</i><span class="n-bride">Камола</span></h1>
+    <p class="when" id="whenTop">31 қаңтар 2027 · 18:00</p>
+  </div>
+</header>
+
+<!-- ───────── Текст приглашения ───────── -->
+<style>
+.invite{padding:34px 18px 46px}
+.invite .card{display:grid;gap:16px;padding-top:74px;animation:rise .9s .25s backwards}
+.deco{position:absolute;top:-30px;left:-34px;width:66%;max-width:290px;pointer-events:none}
+.deco.r{left:auto;right:-34px;transform:scaleX(-1)}
+.invite h2{font-style:italic;color:#5b402d}
+.invite .body{font-size:20px;line-height:1.45}
+.hosts{display:grid;gap:6px;justify-items:center}
+.hosts .hn{font:400 46px/1.08 var(--script);color:#5b402d}
+.hosts .hf{font:italic 600 24px/1.2 var(--text);color:var(--rose)}
+</style>
+<section class="invite">
+  <div class="card">
+    <img class="deco" src="sprig.png" alt="">
+    <h2 data-ru="Дорогие родные и друзья!">Құрметті ағайын-туыс, құда-жекжат, дос-жаран!</h2>
+    <p class="body" id="inviteText" data-ru="Приглашаем вас разделить с нами радость и стать почётными гостями на свадебном тое наших детей Смайла и Камолы.">Сіздерді балаларымыз Смайл мен Камоланың үйлену тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!</p>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <div class="hosts">
+      <p class="eyebrow" data-ru="Хозяева тоя">Той иелері</p>
+      <p class="hn" data-ru="Бекзат и Ажар">Бекзат пен Ажар</p>
+      <p class="hf" data-ru="семья Мырзахметовых">Мырзахметовтер әулеті</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Дата ───────── -->
+<style>
+.date{position:relative;background:var(--blush);padding:44px 22px 48px;text-align:center;display:grid;gap:18px;justify-items:center}
+.date::before,.date::after{content:"";position:absolute;left:0;right:0;height:12px}
+.date::before{top:-11px;background:radial-gradient(circle at 12px 12px,var(--blush) 11.5px,#0000 12px) 0 0/24px 12px}
+.date::after{bottom:-11px;background:radial-gradient(circle at 12px 0,var(--blush) 11.5px,#0000 12px) 0 0/24px 12px}
+.date h2{color:#5b402d}
+.cal{width:100%;max-width:340px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--gold-soft);border-radius:22px;padding:14px 12px 16px;box-shadow:0 12px 28px #7a5a301f}
+.cal b{font:600 10px/2.4 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cal span{font:500 21px/42px var(--text);height:42px;color:#4b392ecc}
+.cal .on{color:#fff;font-weight:600;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21S2.500 15.500 1 9.500C0 5.500 2.800 2 6.500 2c2.200 0 4 1.100 5.500 3.200C13.500 3.100 15.300 2 17.500 2 21.200 2 24 5.500 23 9.500 21.500 15.500 12 21 12 21z' fill='%23a8405a'/%3E%3C/svg%3E") center 54%/46px no-repeat}
+.left{display:grid;gap:10px;justify-items:center;margin-top:8px}
+.cd{display:flex;gap:8px;font-variant-numeric:tabular-nums}
+.cd div{min-width:70px;padding:11px 4px 10px;border:1px solid var(--gold-soft);border-radius:16px;background:var(--card)}
+.cd strong{display:block;font:600 34px/1 var(--text);color:#5b402d}
+.cd small{font:600 9.5px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+</style>
+<section class="date">
+  <p class="eyebrow" data-ru="Дата тоя">Той күні</p>
+  <h2 id="dateBig">31 қаңтар 2027 жыл</h2>
+  <div class="cal" id="cal" aria-hidden="true"></div>
+  <div class="left" id="left">
+    <p class="eyebrow" data-ru="До тоя осталось">Тойға дейін қалды</p>
+    <div class="cd" role="timer" aria-live="off">
+      <div><strong id="cdD">0</strong><small data-ru="дней">күн</small></div>
+      <div><strong id="cdH">0</strong><small data-ru="часов">сағат</small></div>
+      <div><strong id="cdM">0</strong><small data-ru="минут">минут</small></div>
+      <div><strong id="cdS">0</strong><small data-ru="секунд">секунд</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Место ───────── -->
+<style>
+.place{padding:64px 22px 40px;text-align:center;display:grid;gap:14px;justify-items:center}
+.place h2{font-size:36px;color:#5b402d}
+.place .addr{color:var(--muted)}
+.times{list-style:none;margin:6px 0 8px;padding:0;width:100%;max-width:330px}
+.times li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px;border-top:1px solid var(--gold-soft);border-bottom:1px solid var(--gold-soft)}
+.times b{font:600 26px/1 var(--text);color:var(--rose);font-variant-numeric:tabular-nums}
+</style>
+<section class="place">
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <p class="eyebrow" data-ru="Место проведения">Той өтетін орын</p>
+  <h2 id="venue">Aq Dastarhan</h2>
+  <p class="addr" id="addr" data-ru="Точный адрес смотрите на карте">Нақты мекенжайын картадан қараңыз</p>
+  <ul class="times">
+    <li><span data-ru="Начало тоя">Тойдың басталуы</span><b id="tStart">18:00</b></li>
+  </ul>
+  <a class="btn" id="map" href="https://2gis.kz/kz_turkistan_oblast_rwop/geo/70000001119412223" target="_blank" rel="noopener" data-ru="Открыть карту">Картаны ашу</a>
+</section>
+
+<!-- ───────── Дресс-код ───────── -->
+<style>
+.dress{padding:26px 22px 54px;text-align:center;display:grid;gap:14px;justify-items:center}
+.dress p.t{color:var(--muted);max-width:330px}
+.sw{display:flex;margin-top:6px}
+.sw i{width:46px;height:46px;border-radius:50%;border:2px solid #fff;margin-left:-10px;box-shadow:0 4px 10px #7a5a3040}
+.sw i:first-child{margin-left:0}
+</style>
+<section class="dress">
+  <p class="eyebrow">Дресс-код</p>
+  <p class="t" data-ru="Будем рады видеть вас в нарядной одежде в цветах нашего тоя.">Салтанатты киіммен келіп, тойымыздың сәнін келтірсеңіздер, қуанышты боламыз.</p>
+  <div class="sw" aria-hidden="true"><i style="background:#fffaf0"></i><i style="background:#ecd3ae"></i><i style="background:#ecbcc6"></i><i style="background:#8e2a45"></i><i style="background:#2c3b6d"></i></div>
+</section>
+
+<!-- ───────── Ответ гостя ───────── -->
+<style>
+.rsvp{padding:30px 18px 44px;scroll-margin-top:10px}
+.rsvp .card{padding-top:70px}
+.rsvp form{display:grid;gap:12px}
+.rsvp h2{font-size:27px;margin-bottom:4px;color:#5b402d}
+.rsvp input[type=text],.rsvp select{width:100%;font:500 16px/1.2 var(--ui);color:var(--ink);background:#fff;border:1.5px solid var(--gold-soft);border-radius:999px;padding:14px 18px;text-align:center}
+.rsvp input::placeholder{color:#8a7563}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;font:600 14px/1.25 var(--ui);padding:14px 16px;border:1.5px solid var(--gold);border-radius:999px;color:var(--ink);background:#fff;transition:background .2s,color .2s}
+.opt input:checked+span{background:var(--gold);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.cnt{display:none;gap:6px}
+.cnt.show{display:grid}
+.cnt label{font:600 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#send{background:linear-gradient(180deg,#b9506a,#94334c);box-shadow:0 8px 18px #94334c47;margin-top:6px;padding:18px 26px;font-size:14px}
+.msg{min-height:1.3em;font:600 13px/1.35 var(--ui);color:var(--rose)}
+</style>
+<section class="rsvp" id="rsvp">
+  <div class="card">
+    <img class="deco r" src="sprig.png" alt="">
+    <form id="form" novalidate>
+      <h2 data-ru="Подтвердите, пожалуйста, что придёте">Тойға келетініңізді растаңыз</h2>
+      <input type="text" id="guest" name="guest" autocomplete="name" maxlength="80" placeholder="Аты-жөніңіз" data-ru-ph="Ваше имя и фамилия" aria-label="Аты-жөніңіз / Ваше имя и фамилия">
+      <label class="opt"><input type="radio" name="ans" id="ansYes" value="yes"><span data-ru="Приду">Келемін</span></label>
+      <label class="opt"><input type="radio" name="ans" id="ansFam" value="family"><span data-ru="Приду с семьёй">Отбасыммен келемін</span></label>
+      <label class="opt"><input type="radio" name="ans" id="ansNo" value="no"><span data-ru="К сожалению, не смогу прийти">Өкінішке орай, келе алмаймын</span></label>
+      <div class="cnt" id="cntBox">
+        <label for="cnt" data-ru="Сколько человек придёт?">Қанша адам келеді?</label>
+        <select id="cnt" name="cnt"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </div>
+      <a class="btn" id="send" href="#rsvp" role="button" data-ru="Отправить ответ">Жауапты жіберу</a>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ───────── Финал ───────── -->
+<style>
+.fin{padding:4px 22px 100px;text-align:center;display:grid;gap:10px;justify-items:center}
+.fin h2{font:italic 600 32px/1.1 var(--text);color:#5b402d}
+.fin p{font:600 11px/1.6 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#mus{position:fixed;right:max(14px,calc(50% - 216px));bottom:16px;z-index:9;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:#fffdf8;display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px #7a5a3047}
+body.opened #mus{display:grid}
+#mus svg{width:22px;height:22px;fill:var(--gold)}
+#mus rect{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.35)}
+#mus.on rect{animation:eq .9s ease-in-out infinite}
+#mus.on rect:nth-child(2){animation-delay:.2s}#mus.on rect:nth-child(3){animation-delay:.45s}#mus.on rect:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{transform:scaleY(1)}}
+</style>
+<footer class="fin">
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <h2 data-ru="С нетерпением ждём вас!">Сіздерді асыға күтеміз!</h2>
+  <p data-ru="С уважением, семья Мырзахметовых">Құрметпен, Мырзахметовтер әулеті</p>
+</footer>
+
+</main>
+</div>
+
+<button id="mus" type="button" aria-label="Музыка: қосу немесе өшіру / включить или выключить" aria-pressed="false">
+  <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="3" width="3" height="16" rx="1.5"/><rect x="7.300" y="3" width="3" height="16" rx="1.5"/><rect x="12.600" y="3" width="3" height="16" rx="1.5"/><rect x="18" y="3" width="3" height="16" rx="1.5"/></svg>
+</button>
+<audio id="au" src="song1.mp3" loop preload="none"></audio>
+
+<script>
+/* ── Всё, что меняется под конкретный той, лежит здесь ── */
+const CFG = {
+  date: '2027-01-31T18:00:00+05:00',   // дата и время начала (время Казахстана)
+  map: 'https://2gis.kz/kz_turkistan_oblast_rwop/geo/70000001119412223',
+  songs: { 1: 'song1.mp3', 2: 'song2.mp3' },   // два припева на выбор; лишний потом уберём
+  /* Куда уходит ответ гостя: 'draft' — никуда (черновик), 'whatsapp' — сообщение хозяину, 'gform' — Google-форма, 'gas' — скрипт Google-таблицы (пишет сразу в лист «Ответы гостей») */
+  rsvp: { mode: 'gas', inline: true, gas: 'https://script.google.com/macros/s/AKfycbyKqLZZpJN2OwspgX4UK0l6HNdZNDfEURYGA49V94xY0HAINfy_fvjiGutV2o4uqoeTSw/exec', whatsapp: '', gform: '', entry: { name: '', answer: '', count: '' } }
+};
+const T = {
+  kz: { mon: ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],
+        wd: ['Дс','Сс','Ср','Бс','Жм','Сн','Жс'], year: ' жыл',
+        ans: { yes: 'Келемін', family: 'Отбасыммен келемін', no: 'Келе алмаймын' },
+        needName: 'Аты-жөніңізді жазыңыз.', needAns: 'Жауаптың бірін таңдаңыз.',
+        go: 'Ашылған бетте «Рақмет!» деген жазу шықса, жауабыңыз қабылданды.', wait: 'Жіберілуде…', done: 'Рақмет! Жауабыңыз жіберілді.', fail: 'Жіберілмеді. Интернетті тексеріп, қайта басыңыз.', started: 'Той басталды!' },
+  ru: { mon: ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+        wd: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], year: ' года',
+        ans: { yes: 'Приду', family: 'Приду с семьёй', no: 'Не смогу прийти' },
+        needName: 'Напишите имя и фамилию.', needAns: 'Выберите один из ответов.',
+        go: 'Если на открывшейся странице написано «Спасибо!», ответ записан.', wait: 'Отправляем…', done: 'Спасибо! Ваш ответ отправлен.', fail: 'Не отправилось. Проверьте интернет и нажмите ещё раз.', started: 'Той начался!' }
+};
+const DRAFT_NOTE = 'Черновик: ответы пока никуда не отправляются.';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let lang = 'kz';
+const [Y, Mo, D] = CFG.date.slice(0, 10).split('-').map(Number);
+const hhmm = CFG.date.slice(11, 16), start = new Date(CFG.date).getTime();
+
+function renderDate() {
+  const t = T[lang];
+  $('#dateBig').textContent = D + ' ' + t.mon[Mo - 1] + ' ' + Y + t.year;
+  $('#whenTop').textContent = D + ' ' + t.mon[Mo - 1] + ' ' + Y + ' · ' + hhmm;
+  $('#tStart').textContent = hhmm;
+  const cal = $('#cal'); cal.textContent = '';
+  t.wd.forEach(w => { const b = document.createElement('b'); b.textContent = w; cal.append(b); });
+  const first = (new Date(Date.UTC(Y, Mo - 1, 1)).getUTCDay() + 6) % 7, days = new Date(Date.UTC(Y, Mo, 0)).getUTCDate();
+  for (let i = 0; i < first; i++) cal.append(document.createElement('span'));
+  for (let d = 1; d <= days; d++) { const s = document.createElement('span'); s.textContent = d; if (d === D) s.className = 'on'; cal.append(s); }
+}
+function tick() {
+  let s = Math.floor((start - Date.now()) / 1000);
+  if (s <= 0) { $('#left').textContent = T[lang].started; return; }
+  const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+  set('#cdD', Math.floor(s / 86400)); set('#cdH', Math.floor(s % 86400 / 3600)); set('#cdM', Math.floor(s % 3600 / 60)); set('#cdS', s % 60);
+}
+/* код гостя: повторный ответ с того же телефона меняет его строку в таблице, а не добавляет новую */
+let guestId = '';
+try { guestId = localStorage.getItem('toi-guest') || ''; } catch (e) {}
+if (!guestId) { guestId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); try { localStorage.setItem('toi-guest', guestId); } catch (e) {} }
+function answer() {
+  const r = $('input[name=ans]:checked');
+  return { name: $('#guest').value.trim(), ans: r ? r.value : '', count: r && r.value === 'family' ? $('#cnt').value : (r && r.value === 'yes' ? '1' : '0') };
+}
+function link() {
+  const a = answer(), r = CFG.rsvp, send = $('#send');
+  $('#cntBox').classList.toggle('show', a.ans === 'family');
+  const label = a.ans ? T[lang].ans[a.ans] : '';
+  if (r.mode === 'whatsapp' && r.whatsapp) {
+    send.href = 'https://wa.me/' + r.whatsapp + '?text=' + encodeURIComponent(a.name + ': ' + label + (a.ans === 'family' ? ' (' + a.count + ')' : ''));
+    send.target = '_blank'; send.rel = 'noopener';
+  } else if (r.mode === 'gas' && r.gas) {
+    send.href = r.gas + '?' + new URLSearchParams({ n: a.name, a: a.ans, k: a.count, l: lang, id: guestId });
+    send.target = '_blank'; send.rel = 'noopener';
+  } else if (r.mode === 'gform' && r.gform) {
+    const q = new URLSearchParams({ usp: 'pp_url' });
+    q.set('entry.' + r.entry.name, a.name); q.set('entry.' + r.entry.answer, label); q.set('entry.' + r.entry.count, a.count);
+    send.href = r.gform + '?' + q; send.target = '_blank'; send.rel = 'noopener';
+  } else { send.href = '#rsvp'; send.removeAttribute('target'); }
+}
+function setLang(l) {
+  lang = l; document.documentElement.lang = l === 'kz' ? 'kk' : 'ru';
+  $$('[data-ru]').forEach(e => { if (!e.dataset.kz) e.dataset.kz = e.textContent; e.textContent = e.dataset[l]; });
+  $$('[data-ru-ph]').forEach(e => { if (!e.dataset.kzPh) e.dataset.kzPh = e.placeholder; e.placeholder = l === 'kz' ? e.dataset.kzPh : e.dataset.ruPh; });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  $('#msg').textContent = ''; renderDate(); tick(); link();
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+$('#form').addEventListener('input', link);
+$('#form').addEventListener('change', link);
+$('#form').addEventListener('submit', e => e.preventDefault());
+let sending = false;
+$('#send').addEventListener('click', e => {
+  link(); const a = answer(), m = $('#msg');
+  if (!a.name) { e.preventDefault(); m.textContent = T[lang].needName; $('#guest').focus(); return; }
+  if (!a.ans) { e.preventDefault(); m.textContent = T[lang].needAns; return; }
+  if ($('#send').getAttribute('href') === '#rsvp') { e.preventDefault(); m.textContent = DRAFT_NOTE; return; }
+  if (CFG.rsvp.mode === 'gas' && CFG.rsvp.inline && window.fetch) {   // на своём сайте ответ уходит в таблицу в фоне, гость остаётся на странице
+    e.preventDefault(); if (sending) return; sending = true; m.textContent = T[lang].wait;
+    fetch($('#send').href, { mode: 'no-cors' }).then(() => { m.textContent = T[lang].done; }).catch(() => { m.textContent = T[lang].fail; }).finally(() => { sending = false; });
+    return;
+  }
+  m.textContent = T[lang].go;
+});
+$('#map').href = CFG.map;
+
+/* музыка: включается по нажатию на конверт, кнопка внизу справа её выключает */
+const au = $('#au'), mus = $('#mus');
+const mark = on => { mus.classList.toggle('on', on); mus.setAttribute('aria-pressed', String(on)); };
+function play() { const p = au.play(); if (p) p.then(() => mark(true)).catch(() => mark(false)); }
+mus.addEventListener('click', () => { if (au.paused) play(); else { au.pause(); mark(false); } });
+au.addEventListener('error', () => mark(false));
+$$('.song').forEach(b => b.addEventListener('click', () => {
+  const n = b.dataset.song; au.src = CFG.songs[n];
+  $$('.song').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.song === n)));
+  if (document.body.classList.contains('opened')) play();
+}));
+
+/* конверт */
+$('#open').addEventListener('click', () => {
+  if (document.body.classList.contains('opened')) return;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  $('.intro').classList.add('go'); play();
+  setTimeout(() => { document.body.classList.add('opened'); scrollTo(0, 0); }, calm ? 0 : 1150);
+});
+
+renderDate(); tick(); link(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
